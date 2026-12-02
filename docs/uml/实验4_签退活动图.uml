@@ -200,7 +200,7 @@
 <XPD:OBJ name="OwnedViews[0]" type="UMLSwimlaneView" guid="46wqs3KAfkK4JFaNdipmfAAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">40</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">42</XPD:ATTR>
 <XPD:ATTR name="Top" type="integer">60</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">244</XPD:ATTR>
 <XPD:ATTR name="Height" type="integer">921</XPD:ATTR>
@@ -214,7 +214,7 @@
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
 <XPD:ATTR name="Left" type="integer">284</XPD:ATTR>
 <XPD:ATTR name="Top" type="integer">60</XPD:ATTR>
-<XPD:ATTR name="Width" type="integer">553</XPD:ATTR>
+<XPD:ATTR name="Width" type="integer">698</XPD:ATTR>
 <XPD:ATTR name="Height" type="integer">917</XPD:ATTR>
 <XPD:REF name="Model">1xgwHD4BwEqWyCFZ4re6awAA</XPD:REF>
 <XPD:OBJ name="NameLabel" type="LabelView" guid="y4bSLrfQ50yObxoJyZVzMAAA">
@@ -224,7 +224,7 @@
 <XPD:OBJ name="OwnedViews[2]" type="UMLPseudostateView" guid="PlpAhFPy1UC255kFP0lUFQAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">136</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">154</XPD:ATTR>
 <XPD:ATTR name="Top" type="integer">116</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">20</XPD:ATTR>
 <XPD:ATTR name="Height" type="integer">20</XPD:ATTR>
@@ -233,10 +233,10 @@
 <XPD:OBJ name="OwnedViews[3]" type="UMLActionStateView" guid="HfKK0t/2gUqZs/JA1cduKAAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">76</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">74</XPD:ATTR>
 <XPD:ATTR name="Top" type="integer">184</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">181</XPD:ATTR>
-<XPD:ATTR name="Height" type="integer">40</XPD:ATTR>
+<XPD:ATTR name="Height" type="integer">23</XPD:ATTR>
 <XPD:REF name="Model">rDw8TbQG6kODvAQwXa2wZQAA</XPD:REF>
 <XPD:OBJ name="NameCompartment" type="UMLNameCompartmentView" guid="okeUe2TohUaOZQ3OJid+8gAA">
 <XPD:OBJ name="NameLabel" type="LabelView" guid="l2pMIlZvNkq0AbLHLTdG5wAA">
@@ -253,7 +253,7 @@
 <XPD:OBJ name="OwnedViews[4]" type="UMLTransitionView" guid="Ai7bXdjAO0S1u5PpzPAKkAAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">148,135;161,184</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">163,135;164,184</XPD:ATTR>
 <XPD:REF name="Model">cnLV/kB7mE28rnaIBpqa5AAA</XPD:REF>
 <XPD:REF name="Head">HfKK0t/2gUqZs/JA1cduKAAA</XPD:REF>
 <XPD:REF name="Tail">PlpAhFPy1UC255kFP0lUFQAA</XPD:REF>
@@ -279,10 +279,11 @@
 <XPD:OBJ name="OwnedViews[5]" type="UMLActionStateView" guid="A2/uL2V4b0OS28F+5CvsBAAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">344</XPD:ATTR>
-<XPD:ATTR name="Top" type="integer">236</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">572</XPD:ATTR>
+<XPD:ATTR name="Top" type="integer">184</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">117</XPD:ATTR>
-<XPD:ATTR name="Height" type="integer">40</XPD:ATTR>
+<XPD:ATTR name="Height" type="integer">23</XPD:ATTR>
+<XPD:ATTR name="AutoResize" type="boolean">True</XPD:ATTR>
 <XPD:REF name="Model">6y8+mTPQBUCZarfb+ZHqEgAA</XPD:REF>
 <XPD:OBJ name="NameCompartment" type="UMLNameCompartmentView" guid="iFRh/XAFJEavH8si0errWgAA">
 <XPD:OBJ name="NameLabel" type="LabelView" guid="ANtFpT1C/kmMgNsHZa0YfwAA">
@@ -299,7 +300,7 @@
 <XPD:OBJ name="OwnedViews[6]" type="UMLTransitionView" guid="s52PCGBUykK2lCsy9vXqzAAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">256,223;344,242</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">254,195;572,195</XPD:ATTR>
 <XPD:REF name="Model">n8CjC4GbqUynWv1sGIiisQAA</XPD:REF>
 <XPD:REF name="Head">A2/uL2V4b0OS28F+5CvsBAAA</XPD:REF>
 <XPD:REF name="Tail">HfKK0t/2gUqZs/JA1cduKAAA</XPD:REF>
@@ -325,8 +326,8 @@
 <XPD:OBJ name="OwnedViews[7]" type="UMLPseudostateView" guid="7gnRdSk6lESqk5CUA687WwAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">376</XPD:ATTR>
-<XPD:ATTR name="Top" type="integer">320</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">605</XPD:ATTR>
+<XPD:ATTR name="Top" type="integer">248</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">50</XPD:ATTR>
 <XPD:ATTR name="Height" type="integer">30</XPD:ATTR>
 <XPD:REF name="Model">BZ0ikstftUeSZ3thaxKAxwAA</XPD:REF>
@@ -334,7 +335,7 @@
 <XPD:OBJ name="OwnedViews[8]" type="UMLTransitionView" guid="tmqG+h2AVE2R9CsPfvLztAAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">401,275;400,320</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">630,206;629,248</XPD:ATTR>
 <XPD:REF name="Model">zDgXznGafEOpA7ew5BG8rwAA</XPD:REF>
 <XPD:REF name="Head">7gnRdSk6lESqk5CUA687WwAA</XPD:REF>
 <XPD:REF name="Tail">A2/uL2V4b0OS28F+5CvsBAAA</XPD:REF>
@@ -360,8 +361,8 @@
 <XPD:OBJ name="OwnedViews[9]" type="UMLActionStateView" guid="oZL1c4OdI0+qqYDEd1NlAgAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">516</XPD:ATTR>
-<XPD:ATTR name="Top" type="integer">404</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">628</XPD:ATTR>
+<XPD:ATTR name="Top" type="integer">328</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">303</XPD:ATTR>
 <XPD:ATTR name="Height" type="integer">28</XPD:ATTR>
 <XPD:REF name="Model">fD5JR7OVU0i9RBCZbFZYMQAA</XPD:REF>
@@ -380,7 +381,7 @@
 <XPD:OBJ name="OwnedViews[10]" type="UMLTransitionView" guid="wzHoTo8UhUyMt4K6QeayGwAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">425,342;625,404</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">654,275;754,328</XPD:ATTR>
 <XPD:REF name="Model">ZG9EgHNq+0qD7D2Frix9CgAA</XPD:REF>
 <XPD:REF name="Head">oZL1c4OdI0+qqYDEd1NlAgAA</XPD:REF>
 <XPD:REF name="Tail">7gnRdSk6lESqk5CUA687WwAA</XPD:REF>
@@ -406,10 +407,11 @@
 <XPD:OBJ name="OwnedViews[11]" type="UMLActionStateView" guid="ZyLZ2ZuGSE2j2qncmrglBwAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">300</XPD:ATTR>
-<XPD:ATTR name="Top" type="integer">388</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">404</XPD:ATTR>
+<XPD:ATTR name="Top" type="integer">328</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">201</XPD:ATTR>
-<XPD:ATTR name="Height" type="integer">40</XPD:ATTR>
+<XPD:ATTR name="Height" type="integer">23</XPD:ATTR>
+<XPD:ATTR name="AutoResize" type="boolean">True</XPD:ATTR>
 <XPD:REF name="Model">bSCuE332bEePgseTx6ahqgAA</XPD:REF>
 <XPD:OBJ name="NameCompartment" type="UMLNameCompartmentView" guid="sLMFyDranUGl+24YRygcZAAA">
 <XPD:OBJ name="NameLabel" type="LabelView" guid="h+M7WErGhEeHKlGRxpD/hQAA">
@@ -426,7 +428,7 @@
 <XPD:OBJ name="OwnedViews[12]" type="UMLTransitionView" guid="MAFULgutLUiT4iJhxAcsDAAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">400,349;400,388</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">605,277;522,328</XPD:ATTR>
 <XPD:REF name="Model">Tuz4gOm4ik+fdfV93VkF4QAA</XPD:REF>
 <XPD:REF name="Head">ZyLZ2ZuGSE2j2qncmrglBwAA</XPD:REF>
 <XPD:REF name="Tail">7gnRdSk6lESqk5CUA687WwAA</XPD:REF>
@@ -452,8 +454,8 @@
 <XPD:OBJ name="OwnedViews[13]" type="UMLPseudostateView" guid="wAQZHMt1kE+5zb/oXJAoMAAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">440</XPD:ATTR>
-<XPD:ATTR name="Top" type="integer">512</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">479</XPD:ATTR>
+<XPD:ATTR name="Top" type="integer">482</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">50</XPD:ATTR>
 <XPD:ATTR name="Height" type="integer">30</XPD:ATTR>
 <XPD:REF name="Model">eQLjtpf6wEmdkFyqADpPpAAA</XPD:REF>
@@ -462,9 +464,10 @@
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
 <XPD:ATTR name="Left" type="integer">304</XPD:ATTR>
-<XPD:ATTR name="Top" type="integer">584</XPD:ATTR>
-<XPD:ATTR name="Width" type="integer">232</XPD:ATTR>
-<XPD:ATTR name="Height" type="integer">40</XPD:ATTR>
+<XPD:ATTR name="Top" type="integer">559</XPD:ATTR>
+<XPD:ATTR name="Width" type="integer">209</XPD:ATTR>
+<XPD:ATTR name="Height" type="integer">23</XPD:ATTR>
+<XPD:ATTR name="AutoResize" type="boolean">True</XPD:ATTR>
 <XPD:REF name="Model">YSa8fdF1Zk619OXh86HjfgAA</XPD:REF>
 <XPD:OBJ name="NameCompartment" type="UMLNameCompartmentView" guid="y8VqzUXl90ad0qkGWDdlRwAA">
 <XPD:OBJ name="NameLabel" type="LabelView" guid="Pa2KHyj96US/Ekeb2gSaTQAA">
@@ -481,7 +484,7 @@
 <XPD:OBJ name="OwnedViews[15]" type="UMLTransitionView" guid="09u9erdEnEKRWRJQaY9C4gAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">455,541;430,584</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">484,511;422,559</XPD:ATTR>
 <XPD:REF name="Model">8BS8nLf4JE2y9ZMmfL4jewAA</XPD:REF>
 <XPD:REF name="Head">//wZEJ3QikySIWNp/3mH9AAA</XPD:REF>
 <XPD:REF name="Tail">wAQZHMt1kE+5zb/oXJAoMAAA</XPD:REF>
@@ -507,10 +510,11 @@
 <XPD:OBJ name="OwnedViews[16]" type="UMLActionStateView" guid="ec03Ns4XNkqIv9PdoY/srgAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">552</XPD:ATTR>
-<XPD:ATTR name="Top" type="integer">580</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">548</XPD:ATTR>
+<XPD:ATTR name="Top" type="integer">559</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">143</XPD:ATTR>
-<XPD:ATTR name="Height" type="integer">40</XPD:ATTR>
+<XPD:ATTR name="Height" type="integer">23</XPD:ATTR>
+<XPD:ATTR name="AutoResize" type="boolean">True</XPD:ATTR>
 <XPD:REF name="Model">GrJB0qjDy0WuBJZkczyC1gAA</XPD:REF>
 <XPD:OBJ name="NameCompartment" type="UMLNameCompartmentView" guid="BDLbNWgTJUmvuzLAc67yjwAA">
 <XPD:OBJ name="NameLabel" type="LabelView" guid="Yg8qIfbPhkmoDw8OUBBoEwAA">
@@ -527,7 +531,7 @@
 <XPD:OBJ name="OwnedViews[17]" type="UMLTransitionView" guid="O6Y41z0Ja0GFPkKXJftSxQAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">489,537;582,580</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">527,511;602,559</XPD:ATTR>
 <XPD:REF name="Model">euxZc+OxQ0yoH6EzWx5HiwAA</XPD:REF>
 <XPD:REF name="Head">ec03Ns4XNkqIv9PdoY/srgAA</XPD:REF>
 <XPD:REF name="Tail">wAQZHMt1kE+5zb/oXJAoMAAA</XPD:REF>
@@ -553,10 +557,11 @@
 <XPD:OBJ name="OwnedViews[18]" type="UMLActionStateView" guid="/K/5rbMb1Eu3CJYtlN1+5QAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">424</XPD:ATTR>
-<XPD:ATTR name="Top" type="integer">716</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">402</XPD:ATTR>
+<XPD:ATTR name="Top" type="integer">696</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">190</XPD:ATTR>
-<XPD:ATTR name="Height" type="integer">40</XPD:ATTR>
+<XPD:ATTR name="Height" type="integer">23</XPD:ATTR>
+<XPD:ATTR name="AutoResize" type="boolean">True</XPD:ATTR>
 <XPD:REF name="Model">bbwu17Q/QEKd7n+UB1OCIwAA</XPD:REF>
 <XPD:OBJ name="NameCompartment" type="UMLNameCompartmentView" guid="URLb0I4Zt0qBLYyolgpuXAAA">
 <XPD:OBJ name="NameLabel" type="LabelView" guid="y7Cb/afH4Em7Xnkg9f9rAQAA">
@@ -573,7 +578,7 @@
 <XPD:OBJ name="OwnedViews[19]" type="UMLTransitionView" guid="97hBreQQNEyPkiiKjy73fwAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">608,619;533,716</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">609,581;506,696</XPD:ATTR>
 <XPD:REF name="Model">9huzjxMgcUq7hakw1busQAAA</XPD:REF>
 <XPD:REF name="Head">/K/5rbMb1Eu3CJYtlN1+5QAA</XPD:REF>
 <XPD:REF name="Tail">ec03Ns4XNkqIv9PdoY/srgAA</XPD:REF>
@@ -599,10 +604,11 @@
 <XPD:OBJ name="OwnedViews[20]" type="UMLActionStateView" guid="NckHuoGGKU2JP3S4+J99EgAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">428</XPD:ATTR>
-<XPD:ATTR name="Top" type="integer">800</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">412</XPD:ATTR>
+<XPD:ATTR name="Top" type="integer">772</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">170</XPD:ATTR>
-<XPD:ATTR name="Height" type="integer">40</XPD:ATTR>
+<XPD:ATTR name="Height" type="integer">23</XPD:ATTR>
+<XPD:ATTR name="AutoResize" type="boolean">True</XPD:ATTR>
 <XPD:REF name="Model">Lfv9gVc4gU22U0mc8NO9gAAA</XPD:REF>
 <XPD:OBJ name="NameCompartment" type="UMLNameCompartmentView" guid="Go5P5qGHZkWGFuTLs9UMrwAA">
 <XPD:OBJ name="NameLabel" type="LabelView" guid="snN2H7VpDUuMYyFImzpAGQAA">
@@ -619,7 +625,7 @@
 <XPD:OBJ name="OwnedViews[21]" type="UMLTransitionView" guid="Gx/Wl/wzSkaMK+MmLF66WwAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">517,755;513,800</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">496,718;496,772</XPD:ATTR>
 <XPD:REF name="Model">iCtlsY7gr0ySHlDvhZ+l7QAA</XPD:REF>
 <XPD:REF name="Head">NckHuoGGKU2JP3S4+J99EgAA</XPD:REF>
 <XPD:REF name="Tail">/K/5rbMb1Eu3CJYtlN1+5QAA</XPD:REF>
@@ -645,8 +651,8 @@
 <XPD:OBJ name="OwnedViews[22]" type="UMLFinalStateView" guid="2r+AASNGrEGRMBU9XS8B9AAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">136</XPD:ATTR>
-<XPD:ATTR name="Top" type="integer">868</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">152</XPD:ATTR>
+<XPD:ATTR name="Top" type="integer">866</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">26</XPD:ATTR>
 <XPD:ATTR name="Height" type="integer">26</XPD:ATTR>
 <XPD:REF name="Model">42KKM+/0VU6J2WLhB+eh4wAA</XPD:REF>
@@ -654,10 +660,11 @@
 <XPD:OBJ name="OwnedViews[23]" type="UMLActionStateView" guid="rmJo0Aa9AEuQKVmR6Hkk1QAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">364</XPD:ATTR>
-<XPD:ATTR name="Top" type="integer">452</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">410</XPD:ATTR>
+<XPD:ATTR name="Top" type="integer">411</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">188</XPD:ATTR>
-<XPD:ATTR name="Height" type="integer">40</XPD:ATTR>
+<XPD:ATTR name="Height" type="integer">23</XPD:ATTR>
+<XPD:ATTR name="AutoResize" type="boolean">True</XPD:ATTR>
 <XPD:REF name="Model">3BGeOd+yKkShNpif+kgL9QAA</XPD:REF>
 <XPD:OBJ name="NameCompartment" type="UMLNameCompartmentView" guid="0Z6D2TMfw0y16MRaASRpPAAA">
 <XPD:OBJ name="NameLabel" type="LabelView" guid="SEVhl69/nkCcCPTWIfGGWQAA">
@@ -674,10 +681,11 @@
 <XPD:OBJ name="OwnedViews[24]" type="UMLActionStateView" guid="zXD+/6BemkeAhTa9MW7mEAAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">336</XPD:ATTR>
-<XPD:ATTR name="Top" type="integer">648</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">344</XPD:ATTR>
+<XPD:ATTR name="Top" type="integer">628</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">129</XPD:ATTR>
-<XPD:ATTR name="Height" type="integer">40</XPD:ATTR>
+<XPD:ATTR name="Height" type="integer">23</XPD:ATTR>
+<XPD:ATTR name="AutoResize" type="boolean">True</XPD:ATTR>
 <XPD:REF name="Model">msnveQfkQ0Sm0Kj8+K5CWgAA</XPD:REF>
 <XPD:OBJ name="NameCompartment" type="UMLNameCompartmentView" guid="EIy6WtLXzE+BV7M0Hn6/bgAA">
 <XPD:OBJ name="NameLabel" type="LabelView" guid="eazIm0eI/Em88RYCwFYd/QAA">
@@ -694,10 +702,10 @@
 <XPD:OBJ name="OwnedViews[25]" type="UMLActionStateView" guid="fj/vC3nUEUS+1qbFA7Bm7AAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">104</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">118</XPD:ATTR>
 <XPD:ATTR name="Top" type="integer">772</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">93</XPD:ATTR>
-<XPD:ATTR name="Height" type="integer">40</XPD:ATTR>
+<XPD:ATTR name="Height" type="integer">23</XPD:ATTR>
 <XPD:REF name="Model">zwJPXR7mmka+WAKGt+hkGAAA</XPD:REF>
 <XPD:OBJ name="NameCompartment" type="UMLNameCompartmentView" guid="RM+i6fnVakuK/NBS3JopwgAA">
 <XPD:OBJ name="NameLabel" type="LabelView" guid="SbYhIAyAXESgMgAe/dfUcAAA">
@@ -714,7 +722,7 @@
 <XPD:OBJ name="OwnedViews[26]" type="UMLTransitionView" guid="86Rt00mKxkSPkTbmeU9nFgAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">428,813;196,795</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">412,783;210,783</XPD:ATTR>
 <XPD:REF name="Model">2dz0szLt8keFBMm6PbzR4gAA</XPD:REF>
 <XPD:REF name="Head">fj/vC3nUEUS+1qbFA7Bm7AAA</XPD:REF>
 <XPD:REF name="Tail">NckHuoGGKU2JP3S4+J99EgAA</XPD:REF>
@@ -740,7 +748,7 @@
 <XPD:OBJ name="OwnedViews[27]" type="UMLTransitionView" guid="qxYBUO2ss0GltienvQ6gMwAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">150,811;148,868</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">164,794;164,866</XPD:ATTR>
 <XPD:REF name="Model">WUNQ5KQE80q9uDGVrD6TegAA</XPD:REF>
 <XPD:REF name="Head">2r+AASNGrEGRMBU9XS8B9AAA</XPD:REF>
 <XPD:REF name="Tail">fj/vC3nUEUS+1qbFA7Bm7AAA</XPD:REF>
@@ -766,7 +774,7 @@
 <XPD:OBJ name="OwnedViews[28]" type="UMLTransitionView" guid="JFORVf0qmkSa05nk9o34SgAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">418,427;440,452</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">504,350;503,411</XPD:ATTR>
 <XPD:REF name="Model">tL6ajJTqnE29HPdMDFoIrgAA</XPD:REF>
 <XPD:REF name="Head">rmJo0Aa9AEuQKVmR6Hkk1QAA</XPD:REF>
 <XPD:REF name="Tail">ZyLZ2ZuGSE2j2qncmrglBwAA</XPD:REF>
@@ -792,13 +800,13 @@
 <XPD:OBJ name="OwnedViews[29]" type="UMLTransitionView" guid="w2QX0AQFqkqK2z2LVUNONgAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">460,491;462,512</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">503,433;503,482</XPD:ATTR>
 <XPD:REF name="Model">DBeq/X1PE0WKfMdAxHxs2wAA</XPD:REF>
 <XPD:REF name="Head">wAQZHMt1kE+5zb/oXJAoMAAA</XPD:REF>
 <XPD:REF name="Tail">rmJo0Aa9AEuQKVmR6Hkk1QAA</XPD:REF>
 <XPD:OBJ name="NameLabel" type="EdgeLabelView" guid="eCoJV4/jjEOtgCwruUBsVQAA">
-<XPD:ATTR name="Alpha" type="real">1.26034048906747</XPD:ATTR>
-<XPD:ATTR name="Distance" type="real">96.317184344228</XPD:ATTR>
+<XPD:ATTR name="Alpha" type="real">1.2228123560509</XPD:ATTR>
+<XPD:ATTR name="Distance" type="real">108.503456166152</XPD:ATTR>
 <XPD:ATTR name="Text" type="string">实际签退时间&gt;预约结束时间</XPD:ATTR>
 <XPD:REF name="Model">DBeq/X1PE0WKfMdAxHxs2wAA</XPD:REF>
 </XPD:OBJ>
@@ -818,7 +826,7 @@
 <XPD:OBJ name="OwnedViews[30]" type="UMLTransitionView" guid="yDOCXtZAhUmBxposO/R8PwAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">413,623;406,648</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">408,581;408,628</XPD:ATTR>
 <XPD:REF name="Model">1A+o49vTIkynrdt+406D8gAA</XPD:REF>
 <XPD:REF name="Head">zXD+/6BemkeAhTa9MW7mEAAA</XPD:REF>
 <XPD:REF name="Tail">//wZEJ3QikySIWNp/3mH9AAA</XPD:REF>
@@ -844,7 +852,7 @@
 <XPD:OBJ name="OwnedViews[31]" type="UMLTransitionView" guid="J1iCKBM5PU6f0AL1qil4oQAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">435,687;485,716</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">422,650;482,696</XPD:ATTR>
 <XPD:REF name="Model">oIcbYinRRkSSoqMAmPE26wAA</XPD:REF>
 <XPD:REF name="Head">/K/5rbMb1Eu3CJYtlN1+5QAA</XPD:REF>
 <XPD:REF name="Tail">zXD+/6BemkeAhTa9MW7mEAAA</XPD:REF>
@@ -870,8 +878,8 @@
 <XPD:OBJ name="OwnedViews[32]" type="UMLFinalStateView" guid="8QNDX6cePkiL55ZTql/ctgAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Left" type="integer">724</XPD:ATTR>
-<XPD:ATTR name="Top" type="integer">800</XPD:ATTR>
+<XPD:ATTR name="Left" type="integer">766</XPD:ATTR>
+<XPD:ATTR name="Top" type="integer">866</XPD:ATTR>
 <XPD:ATTR name="Width" type="integer">26</XPD:ATTR>
 <XPD:ATTR name="Height" type="integer">26</XPD:ATTR>
 <XPD:REF name="Model">kbRaw7cvTkWpS4014W3BsAAA</XPD:REF>
@@ -879,7 +887,7 @@
 <XPD:OBJ name="OwnedViews[33]" type="UMLTransitionView" guid="6QjIvKA3cESNh0gFBaC8KQAA">
 <XPD:ATTR name="LineColor" type="string">clMaroon</XPD:ATTR>
 <XPD:ATTR name="FillColor" type="string">$00B9FFFF</XPD:ATTR>
-<XPD:ATTR name="Points" type="Points">669,431;734,800</XPD:ATTR>
+<XPD:ATTR name="Points" type="Points">779,355;778,866</XPD:ATTR>
 <XPD:REF name="Model">izTFoWRirkqobGx9aWLIaQAA</XPD:REF>
 <XPD:REF name="Head">8QNDX6cePkiL55ZTql/ctgAA</XPD:REF>
 <XPD:REF name="Tail">oZL1c4OdI0+qqYDEd1NlAgAA</XPD:REF>
