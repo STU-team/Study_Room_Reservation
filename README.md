@@ -1,17 +1,8 @@
 # Study_Room_Reservation
 
-> **文件作用**：项目总览与开发入口说明，包含项目目标、目录结构、构建方式、文档索引与 Git 协同规范。
-> **课程**：CST9301 软件工程（汕头大学）
-> **仓库**：[STU-team/Study_Room_Reservation](https://github.com/STU-team/Study_Room_Reservation)（团队仓，本地 `origin`）｜ [yyj138/Study_Room_Reservation](https://github.com/yyj138/Study_Room_Reservation)（成员A 个人仓）
-> **创建时间**：2026-10-23
-> **维护者**：易雨杰（成员A，架构与后端） / 叶梅冰（成员B，交互与前端）
-> **当前版本**：v1.18（完成 B-6 演示视频提交，项目全部交付物完成）
-> **版本更新说明**：
-> - `v1.13`：交付 B-7（实验7 MDA 综合大报告）。
-> - `v1.14`：交付 B-6（UML 与运行截图汇总）及 B-8（个人任务与感想、交叉审查）。
-> - `v1.15`：A-8 联调收尾——10 项验收全部通过（含「签退后转维修成功」取证），`docs/assets/联调取证/` 定稿 36 张、`联调_运行界面.png` 换 2×3 六格汇总；`对接-A7到A8联调清单` 升 v1.5。
-> - *注：v1.15 仅更新文档与截图证据，未改业务代码，测试数仍为 43。*
-> **当前开发分支**：`dev-A`/`dev-B-new`
+自习室预约管理子系统。按 MDA（模型驱动架构）流程完成 CIM 到 PIM 的 UML 建模，并以 Java Swing 实现桌面端系统，面向高校免费公共自习室场景。
+
+> 汕头大学 CST9301 软件工程课程项目，团队协作开发。
 
 ## 一、项目简介
 
@@ -43,14 +34,7 @@
 ./mvnw clean package
 ```
 
-## 四、团队成员
-
-| 角色 | 姓名 | 学号 | 职责 |
-|---|---|---|---|
-| 成员A | 易雨杰 | 2024611209 | 架构与后端：CIM-1/2、PIM-2/3、实体与 DAO、Service、实验1/3/5/8 报告 |
-| 成员B | 叶梅冰 | 2024611038 | 交互与前端：CIM-3、PIM-4、Swing 界面、实验2/4/6 报告、期末统稿 |
-
-## 五、目录结构
+## 四、目录结构
 
 ```text
 Study_Room_Reservation/
@@ -80,7 +64,7 @@ Study_Room_Reservation/
     └── test/java/com/studyroom/ # 单元测试
 ```
 
-## 六、项目文档
+## 五、项目文档
 
 | 文档 | 说明 |
 |---|---|
@@ -117,7 +101,7 @@ Study_Room_Reservation/
 
 用法：`py -3.12 tools/md2docx.py docs/reports/实验5-状态图.md`，不带参数则批量转换 `docs/reports` 下全部实验报告。
 
-## 七、Git 协同规范
+## 六、Git 协同规范
 
 - `main` 为保护分支，只接受经过 Review 的合并。
 - `dev-A`：架构与后端；`dev-B-new`：交互与前端。
@@ -126,7 +110,7 @@ Study_Room_Reservation/
 - 接口契约变更需双方确认，并在 PR 描述中标注 `CONTRACT-CHANGE`。
 - 课程资料、教材 PDF 与他人作业等不纳入版本库，避免仓库膨胀与版权问题。
 
-## 八、当前进度
+## 七、当前进度
 
 - [x] A-1 项目初始化：仓库骨架、README、实验1报告（md + docx）
 - [x] 接口契约 v0.4：免费公共自习室模式，信用分机制，去除费率与费用结算（CONTRACT-CHANGE）
