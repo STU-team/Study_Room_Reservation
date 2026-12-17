@@ -1,4 +1,19 @@
-# Study_Room_Reservation  自习室预约管理子系统。按 MDA（模型驱动架构）流程完成 CIM 到 PIM 的 UML 建模，并以 Java Swing 实现桌面端系统，面向高校免费公共自习室场景。  > 汕头大学 CST9301 软件工程课程项目，团队协作开发。  ## 一、项目简介
+# Study_Room_Reservation
+
+> **文件作用**：项目总览与开发入口说明，包含项目目标、目录结构、构建方式、文档索引与 Git 协同规范。
+> **课程**：CST9301 软件工程（汕头大学）
+> **仓库**：[STU-team/Study_Room_Reservation](https://github.com/STU-team/Study_Room_Reservation)（团队仓，本地 `origin`）｜ [yyj138/Study_Room_Reservation](https://github.com/yyj138/Study_Room_Reservation)（成员A 个人仓）
+> **创建时间**：2026-10-23
+> **维护者**：易雨杰（成员A，架构与后端） / 叶梅冰（成员B，交互与前端）
+> **当前版本**：v1.18（完成 B-6 演示视频提交，项目全部交付物完成）
+> **版本更新说明**：
+> - `v1.13`：交付 B-7（实验7 MDA 综合大报告）。
+> - `v1.14`：交付 B-6（UML 与运行截图汇总）及 B-8（个人任务与感想、交叉审查）。
+> - `v1.15`：A-8 联调收尾——10 项验收全部通过（含「签退后转维修成功」取证），`docs/assets/联调取证/` 定稿 36 张、`联调_运行界面.png` 换 2×3 六格汇总；`对接-A7到A8联调清单` 升 v1.5。
+> - *注：v1.15 仅更新文档与截图证据，未改业务代码，测试数仍为 43。*
+> **当前开发分支**：`dev-A`/`dev-B-new`
+
+## 一、项目简介
 
 自习室预约管理子系统，严格遵循 **MDA（模型驱动架构）** 规范，从 CIM（业务建模）到 PIM（系统分析）完成全流程 UML 建模（业务用例图、活动图、系统用例图、类图、状态图、时序图），并基于 **Java Swing** 实现桌面端系统。
 
@@ -28,7 +43,14 @@
 ./mvnw clean package
 ```
 
-## 四、目录结构
+## 四、团队成员
+
+| 角色 | 姓名 | 学号 | 职责 |
+|---|---|---|---|
+| 成员A | 易雨杰 | 2024611209 | 架构与后端：CIM-1/2、PIM-2/3、实体与 DAO、Service、实验1/3/5/8 报告 |
+| 成员B | 叶梅冰 | 2024611038 | 交互与前端：CIM-3、PIM-4、Swing 界面、实验2/4/6 报告、期末统稿 |
+
+## 五、目录结构
 
 ```text
 Study_Room_Reservation/
@@ -58,7 +80,7 @@ Study_Room_Reservation/
     └── test/java/com/studyroom/ # 单元测试
 ```
 
-## 五、项目文档
+## 六、项目文档
 
 | 文档 | 说明 |
 |---|---|
@@ -70,11 +92,11 @@ Study_Room_Reservation/
 | [工作记录](docs/工作记录.md) | 每次任务的过程记录（按实际完成人署名） |
 | [进度看板](docs/进度看板.md) | A/B 任务状态、产出与截图清单 |
 | [CIM 建模说明](docs/reports/CIM建模说明.md) | CIM-1/CIM-2 元素清单、分支条件与实验对应 |
-| [A-2 到 B-1 对接说明](docs/contract/对接-A2到B1.md) | 交给成员B 的实验2 输入、命名约定与回传时间 |
+| [A-2 到 B-1 对接说明](docs/contract/对接-A2到B1.md) | 交给前端侧的实验2 输入、命名约定与回传时间 |
 | [实验3报告（Markdown）](docs/reports/实验3-UML类图.md) | UML 类图与类字典，7 业务类 + 4 枚举 |
-| [A-3 到后续 B 对接说明](docs/contract/对接-A3到后续B.md) | 交给成员B 的类图口径、评审要点与后续任务影响 |
+| [A-3 到后续 B 对接说明](docs/contract/对接-A3到后续B.md) | 交给前端侧的类图口径、评审要点与后续任务影响 |
 | [实验5报告（Markdown）](docs/reports/实验5-状态图.md) | UML 状态图（自习室预约管理子系统）：座位状态图与预约记录状态图 |
-| [A-4 到后续 B 对接说明](docs/contract/对接-A4到后续B.md) | 交给成员B 的状态口径、评审要点与后续任务影响 |
+| [A-4 到后续 B 对接说明](docs/contract/对接-A4到后续B.md) | 交给前端侧的状态口径、评审要点与后续任务影响 |
 | [A-5 实现记录](docs/development/A5-实现记录.md) | 实体、七张 CSV 持久层、字段映射约定与验证结果 |
 | [A-5 到后续 A-6 与 B 对接说明](docs/contract/对接-A5到后续A6与B.md) | 持久化口径、A-6 编码约定、预约号格式与异常约定 |
 | [A-6 实现记录](docs/development/A6-实现记录.md) | Service 层实现范围、业务规则落点、实现取舍与测试结果 |
@@ -95,16 +117,16 @@ Study_Room_Reservation/
 
 用法：`py -3.12 tools/md2docx.py docs/reports/实验5-状态图.md`，不带参数则批量转换 `docs/reports` 下全部实验报告。
 
-## 六、Git 协同规范
+## 七、Git 协同规范
 
 - `main` 为保护分支，只接受经过 Review 的合并。
-- 成员A 在 `dev-A` 开发（架构与后端），成员B 在 `dev-B-new` 开发（交互与前端）。
+- `dev-A`：架构与后端；`dev-B-new`：交互与前端。
 - 每完成一个任务提交一次，通过 Pull Request 合并到 `main`，合并前需对方 Review。
 - 提交信息前缀：`A-1:`/`B-1:` 完成任务，`docx:` 改 Word，`code:` 改代码，`docs:` 改文档，例如 `A-1: 初始化项目骨架与实验1报告`。
 - 接口契约变更需双方确认，并在 PR 描述中标注 `CONTRACT-CHANGE`。
 - 课程资料、教材 PDF 与他人作业等不纳入版本库，避免仓库膨胀与版权问题。
 
-## 七、当前进度
+## 八、当前进度
 
 - [x] A-1 项目初始化：仓库骨架、README、实验1报告（md + docx）
 - [x] 接口契约 v0.4：免费公共自习室模式，信用分机制，去除费率与费用结算（CONTRACT-CHANGE）
@@ -128,4 +150,4 @@ Study_Room_Reservation/
 - [x] B→A 联调问题单：座位状态可被系统管理员绕过、签到缺座位校验、单值座位状态导致跨日期/时段不可复用；A 已确认并由 A-10 在契约 v1.3 落地（详见 `docs/contract/联调问题-B向A-座位状态流转与签到校验.md`）
 - [x] B-7 实验7 MDA 综合大报告：按 CIM-1→CIM-2→CIM-3→PIM-1→PIM-2→PIM-3→PIM-4 统稿排版，形成 Markdown 与同名 Word
 - [x] B-8 个人任务与感想、交叉审查 A 的图与报告：汇总 B-1～B-8 已完成任务索引；审查 A 侧实验1/3/5/8 报告与对应 UML 图，记录 A-01～A-04 四项差异，已由 A 在 PR #17 修订闭环。个人文档见 docs/reports/05_个人任务及感想-B.md（附录 B 含历史互审截图）。
-- [x]  B-6演示视频：前两项已完成，演示视频已录制并上传。观看链接：[B-6 演示视频（百度网盘）](https://pan.baidu.com/s/1Itp3TQGRIUVCwQ01hl2iJA) 提取码: 4jp4 
+- [x]  B-6演示视频：前两项已完成，演示视频已录制并上传。观看链接：[B-6 演示视频（百度网盘）](https://pan.baidu.com/s/1Itp3TQGRIUVCwQ01hl2iJA) 提取码: 4jp4
