@@ -49,9 +49,15 @@
 
 MDA 把建模工作分成三个层次。CIM（Computation Independent Model，计算无关模型）只描述业务，不出现任何软件概念；PIM（Platform Independent Model，平台无关模型）把业务语言翻译成软件对象语言，但仍然不绑定 Java、Swing、CSV 等具体平台；PSM（Platform Specific Model，平台相关模型）才落入具体技术选型。本系统的技术选型是 Java 17 + Swing + CSV 文件持久化，PSM 层体现为包结构、DAO 实现与界面类；本报告的重点是 CIM 与 PIM 两层，PSM 只在最后做映射说明，不展开实现细节。三个层次的递进关系如图1所示。
 
-![图1 MDA 三个建模层次与本项目的递进关系](../assets/实验7_MDA层次图.png)
+```mermaid
+graph LR
+    classDef box fill:#EAF1FB,stroke:#4A6FA5,stroke-width:1.5px,color:#1F2D3D
+    CIM["CIM<br/>业务视角<br/>参与者、业务用例、活动图"]:::box --> PIM["PIM<br/>分析视角<br/>用例细化、状态、类、序列"]:::box
+    PIM --> PSM["PSM<br/>平台视角<br/>Java 包、DAO、Swing 界面"]:::box
+    PSM --> CODE["Coding<br/>编码与测试"]:::box
+```
 
-图1 MDA 三个建模层次与本项目的递进关系
+图1 MDA 三个建模层次与本项目的递进关系（Mermaid 源码，GitHub 直接渲染；Word 版使用同一结构导出的图片）
 
 #### 1.2 七个建模步骤与阶段产物
 
@@ -108,9 +114,25 @@ MDA 把建模工作分成三个层次。CIM（Computation Independent Model，�
 
 系统功能分为学生服务、值班管理员服务、系统管理三条主线，共 8 项功能，如图2所示。这三条主线与 CIM-1 的三类参与者一一对应，保证"参与者—功能—用例"三者不脱节。
 
-![图2 系统功能结构图](../assets/实验7_功能结构图.png)
+```mermaid
+graph TD
+    classDef box fill:#EAF1FB,stroke:#4A6FA5,stroke-width:1.5px,color:#1F2D3D
+    SYS["自习室预约管理子系统"]
+    SYS --> ST["学生服务"]
+    SYS --> DU["值班管理员服务"]
+    SYS --> SA["系统管理"]
+    ST --> ST1["查询座位"]
+    ST --> ST2["在线预约"]
+    ST --> ST3["取消预约"]
+    DU --> DU1["签到登记"]
+    DU --> DU2["签退释放"]
+    SA --> SA1["座位区域与规则维护"]
+    SA --> SA2["座位状态维护"]
+    SA --> SA3["预约记录与信用分管理"]
+    class SYS,ST,DU,SA,ST1,ST2,ST3,DU1,DU2,SA1,SA2,SA3 box
+```
 
-图2 系统功能结构图
+图2 系统功能结构图（Mermaid 源码，GitHub 直接渲染；Word 版使用同一结构导出的图片）
 
 8 项功能的简述如表3所示。功能编号采用 `Study-C`（Customer/学生）、`Study-F`（Front desk/值班管理员）、`Study-M`（Manager/系统管理员）三类前缀，后续 CIM-3 的 12 个用例在此基础上增加登录与被包含用例。
 
