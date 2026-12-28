@@ -1,4 +1,4 @@
-# 实验7 MDA 综合建模（自习室预约管理子系统）
+# 实验7 UML 建模项目实例——MDA 综合建模（自习室预约管理子系统）
 
 ## 实验基本信息
 
@@ -293,6 +293,8 @@ CIM-3 把 CIM-1 的 8 个业务用例细化成系统边界内的 12 个系统用
 #### 5.3 用例叙述
 
 以下 12 条用例叙述按"主用例在前、支撑用例在后"的顺序排列。每条叙述都包含前置/后置条件、基本流程、可选流程与关系字段，PIM-1 将在此基础上补充业务规则与异常码。
+
+指导书 CIM-3 模板中的"修改历史记录"字段统一说明如下：表9—表20 的 12 条用例叙述均为首版定稿，修改历史均为"无"；后续若因契约变更调整叙述，在对应表格末行追加修改日期、版本与修改内容，并在 `docs/工作记录.md` 登记，不覆盖历史表述。
 
 ##### 5.3.1 查询座位（Study-C01）
 
@@ -788,21 +790,21 @@ PIM-3 的方法是从用例叙述中提取名词与名词短语，把候选名�
 
 #### 8.4 类词典
 
-表32 类词典
+表32 类词典（序号、类别名、类名称、解释四列同时对应指导书 PIM-3"系统各类整体说明"；主要属性与主要方法为类词典补充）
 
-| 类/枚举 | 职责 | 主要属性 | 主要方法 |
-|---|---|---|---|
-| `User` | 系统账号与角色 | `userId`、`username`、`password`、`name`、`role` | `login`、`modifyInfo` |
-| `Student` | 学生档案与信用分 | `studentId`、`name`、`phone`、`creditScore` | `getCreditScore`、`setCreditScore` |
-| `SeatType` | 座位类型/区域定义 | `typeName`、`seatCount` | `getSeatCount` |
-| `Seat` | 座位资源与汇总状态 | `seatId`、`roomName`、`seatNo`、`status` | `updateStatus` |
-| `Reservation` | 预约记录与生命周期 | `reservationId`、`userId`、`seatId`、`createTime`、`startTime`、`endTime`、`signInDeadline`、`status` | `cancel`、`checkIn`、`checkOut`、`handleNoShow` |
-| `CheckinRecord` | 一次使用的实际起止与罚分 | `recordNo`、`actualStart`、`actualEnd`、`penalty` | `setActualEnd`、`setPenalty` |
-| `CreditScoreLog` | 信用分变动流水 | `logId`、`studentId`、`reservationId`、`changeValue`、`reason`、`createTime` | 只读，无业务修改方法 |
-| `Role` | 用户角色 | `STUDENT`、`DUTY_ADMIN`、`SYS_ADMIN` | — |
-| `SeatStatus` | 座位状态 | `AVAILABLE`、`RESERVED`、`OCCUPIED`、`CLOSED` | — |
-| `ReservationStatus` | 预约状态 | `BOOKED`、`CHECKED_IN`、`CHECKED_OUT`、`CANCELLED`、`NO_SHOW` | — |
-| `CreditChangeReason` | 信用分变动原因 | `NO_SHOW`、`LATE_CHECKOUT`、`OTHER` | — |
+| 序号 | 类别名 | 类名称 | 解释（职责） | 主要属性 | 主要方法 |
+|---|---|---|---|---|---|
+| 1 | 用户账户 | `User` | 系统账号与角色 | `userId`、`username`、`password`、`name`、`role` | `login`、`modifyInfo` |
+| 2 | 学生档案 | `Student` | 学生档案与信用分 | `studentId`、`name`、`phone`、`creditScore` | `getCreditScore`、`setCreditScore` |
+| 3 | 座位类型 | `SeatType` | 座位类型/区域定义 | `typeName`、`seatCount` | `getSeatCount` |
+| 4 | 座位 | `Seat` | 座位资源与汇总状态 | `seatId`、`roomName`、`seatNo`、`status` | `updateStatus` |
+| 5 | 预约记录 | `Reservation` | 预约记录与生命周期 | `reservationId`、`userId`、`seatId`、`createTime`、`startTime`、`endTime`、`signInDeadline`、`status` | `cancel`、`checkIn`、`checkOut`、`handleNoShow` |
+| 6 | 签到签退记录 | `CheckinRecord` | 一次使用的实际起止与罚分 | `recordNo`、`actualStart`、`actualEnd`、`penalty` | `setActualEnd`、`setPenalty` |
+| 7 | 信用分变动流水 | `CreditScoreLog` | 信用分变动流水，只追加 | `logId`、`studentId`、`reservationId`、`changeValue`、`reason`、`createTime` | 只读，无业务修改方法 |
+| 8 | 角色枚举 | `Role` | 用户角色 | `STUDENT`、`DUTY_ADMIN`、`SYS_ADMIN` | — |
+| 9 | 座位状态枚举 | `SeatStatus` | 座位状态 | `AVAILABLE`、`RESERVED`、`OCCUPIED`、`CLOSED` | — |
+| 10 | 预约状态枚举 | `ReservationStatus` | 预约状态 | `BOOKED`、`CHECKED_IN`、`CHECKED_OUT`、`CANCELLED`、`NO_SHOW` | — |
+| 11 | 信用分变动原因枚举 | `CreditChangeReason` | 信用分变动原因 | `NO_SHOW`、`LATE_CHECKOUT`、`OTHER` | — |
 
 表32 沿用实验3 类字典（PIM 阶段）的字段名，不把编码阶段新增的实现字段写回 PIM。`Reservation.studentName`、`phone` 是契约 v1.2 为界面表格增加的只读展示字段；`resNo` 是对外业务预约号，在 PSM 中作为 CSV 主键。它们分别属于界面取数与持久化决策（见表41），PIM 类词典只保留 `reservationId` 等对象标识与业务属性。
 
@@ -856,33 +858,37 @@ PIM-4 把用例叙述中的"谁先做什么、谁后做什么"展开成对象之
 
 图10 在线预约序列图
 
-图中 6 个对象：学生、`:预约界面`、`:ReservationService`、`:Seat`、`:Reservation`、`:Dao层`。消息共 19 条，分三个阶段：查询与前置校验、提交与二次校验、落库与锁定。19 条消息如表35所示。
+图中 6 个对象：学生、`:预约界面`、`:ReservationService`、`:Seat`、`:Reservation`、`:Dao层`。消息共 19 条，分三个阶段：步骤 1—6 查询过滤、步骤 7—11 提交与二次校验（含异常分支）、步骤 12—19 落库与锁定。表35 与图10、实验6 时序图报告的消息编号一一对应。
 
-表35 在线预约序列图消息
+表35 在线预约序列图消息（与图10、实验6 表3 同编号）
 
 | 序号 | 发送方 | 接收方 | 消息 | 说明 |
 |---|---|---|---|---|
-| 1 | 学生 | :预约界面 | 选择日期、时段、座位，点击预约 | 界面收集输入 |
-| 2 | :预约界面 | :ReservationService | `reserve(seatNo, student, date, start, end)` | 传入完整参数 |
-| 3 | :ReservationService | 自身 | 校验参数非空 | 失败抛 `PARAM` |
-| 4 | :ReservationService | 自身 | 校验日期在 7 天内且不早于今天 | 失败抛 `PARAM` |
-| 5 | :ReservationService | :Dao层 | `studentDao.findByStudentId(studentId)` | 取最新信用分 |
-| 6 | :Dao层 | :ReservationService | `Student` | 返回档案 |
-| 7 | :ReservationService | 自身 | 校验档案存在且信用分 ≥ 80 | 失败抛 `STUDENT_NOT_FOUND` / `CREDIT_LOW` |
-| 8 | :ReservationService | :Dao层 | `seatDao.findByNo(seatNo)` | 取座位 |
-| 9 | :Dao层 | :ReservationService | `Seat` | 返回座位 |
-| 10 | :ReservationService | 自身 | 校验座位存在且未维修 | 失败抛 `SEAT_NOT_FOUND` / `SEAT_UNAVAILABLE` |
-| 11 | :ReservationService | :Dao层 | `reservationDao.findAll()` | 取该座位已有预约 |
-| 12 | :Dao层 | :ReservationService | `List<Reservation>` | 返回预约列表 |
-| 13 | :ReservationService | 自身 | `occupied()` 判断时段是否重叠 | 冲突抛 `SEAT_CONFLICT` |
-| 14 | :ReservationService | :Reservation | `new Reservation(...BOOKED)` + `setResNo(nextResNo())` | 构造记录，计算截止时间 |
-| 15 | :ReservationService | :Dao层 | `reservationDao.save(reservation)` | 落库 |
-| 16 | :ReservationService | :Seat | `updateStatus(RESERVED)` | 仅当原状态为 AVAILABLE |
-| 17 | :ReservationService | :Dao层 | `seatDao.update(seat)` | 更新座位 |
-| 18 | :ReservationService | :预约界面 | 返回 `Reservation` | 含预约号与截止时间 |
-| 19 | :预约界面 | 学生 | 显示预约成功与签到截止时间 | 提示 15 分钟内到场 |
+| 1 | 学生 | :预约界面 | 选择日期与时段 | 输入查询条件 |
+| 2 | :预约界面 | :ReservationService | `listAvailableSeats()` | 请求可用座位列表 |
+| 3 | :ReservationService | :Seat | 获取所有座位状态 | 读取座位当前状态 |
+| 4 | :Seat | :ReservationService | 返回可用座位列表 | 过滤后的座位集合 |
+| 5 | :ReservationService | :预约界面 | 返回 `List<Seat>` | 查询结果 |
+| 6 | :预约界面 | 学生 | 展示空闲座位 | 渲染座位列表 |
+| 7 | 学生 | :预约界面 | 选定座位并确认 | 提交预约意向 |
+| 8 | :预约界面 | :ReservationService | `reserve()` | 提交预约请求，参数以契约第六节为准 |
+| 9 | :ReservationService | :ReservationService | 二次校验 | 信用分、座位状态、时段冲突等内部校验 |
+| 10 | :ReservationService | :预约界面 | 抛出 `BusinessException` | 校验失败时抛回异常 |
+| 11 | :预约界面 | 学生 | 弹窗提示失败原因 | 展示异常信息 |
+| 12 | :ReservationService | :Dao层 | `nextResNo()` | 生成唯一预约号 |
+| 13 | :Dao层 | :ReservationService | 返回生成的预约号 | 预约号字符串 |
+| 14 | :ReservationService | :Reservation | `new Reservation()` | 创建预约实体，状态置 BOOKED |
+| 15 | :ReservationService | :Dao层 | `save()` | 写入预约记录 |
+| 16 | :ReservationService | :Seat | `updateStatus()` | 座位状态置 RESERVED |
+| 17 | :ReservationService | :Dao层 | `update()` | 更新座位记录 |
+| 18 | :ReservationService | :预约界面 | 返回预约成功对象 | 返回预约信息 |
+| 19 | :预约界面 | 学生 | 弹窗显示预约成功 | 显示预约号与签到截止时间 |
 
-图中 `alt` 片段表示异常分支：第 13 条消息判定冲突时直接返回失败，不执行第 14—17 条；第 15 条落库失败时也不更新座位，保证"预约记录"与"座位状态"不会一个成功一个失败。严格来说，CSV 持久化没有数据库事务，PIM 阶段只表达"两步必须同时成功"的平台无关约束，PSM 阶段通过"先写预约、再改座位，失败则回滚内存对象"来近似实现。
+图中 `alt` 片段表示异常分支：步骤 9"二次校验"任一条件不满足时，经步骤 10—11 抛出异常并提示，不执行步骤 12—17 的编号与落库；步骤 15 预约落库成功后才执行步骤 16—17 更新座位，保证"预约记录"与"座位状态"不会一个成功一个失败。严格来说，CSV 持久化没有数据库事务，PIM 阶段只表达"两步必须同时成功"的平台无关约束，PSM 阶段通过"先写预约、再改座位，失败则回滚内存对象"来近似实现。
+
+图面步骤 9 的"二次校验"在代码内部按"参数非空 → 日期在 7 天内且不早于今天 → 学生档案存在且信用分 ≥ 80 → 座位存在且未维修 → 时段不冲突"的顺序执行，任一不满足即抛出表23 对应的异常码；步骤 12—17 的 DAO 调用依次为 `nextResNo`、`reservationDao.save`、`seatDao.update`，与 `ReservationServiceImpl.reserve` 源码一致。
+
+关于步骤 16 的座位状态口径（回应 PR #22 评审意见第 2 条）：`reserve` 先保存预约记录，再判断座位当前状态——仅当座位为 `AVAILABLE` 时才置为 `RESERVED` 并落盘；若座位因其他不重叠时段的有效预约已是 `RESERVED`，则保持 `RESERVED` 不变（`ReservationServiceImpl.reserve` 第 133—138 行）。契约 v1.3 的"按剩余有效预约重算座位状态"由 `refreshSeatSummary` 统一实现，用于取消、签到、签退与爽约扫描之后：存在 `CHECKED_IN` 记录置 `OCCUPIED`，否则存在 `BOOKED` 记录置 `RESERVED`，都没有才回 `AVAILABLE`；`CLOSED` 维修座位不参与重算（第 302—317 行）。
 
 #### 9.3 签到操作消息规格
 
@@ -1011,7 +1017,7 @@ CSV 持久化是 PSM 决策，不是 PIM 的一部分。PIM 只要求"预约记�
 | 类一致性 | PIM-3 的 7 个类是否覆盖 PIM-1 的全部业务名词 | 一致；无孤立类，无未建模的核心名词 |
 | 操作一致性 | PIM-4 的消息是否只调用 PIM-3 类的方法 | 一致；服务操作均来自契约，实体方法均来自类图 |
 | 枚举一致性 | 状态图、类图、契约的枚举值是否同名同数 | 一致；4 个枚举共 15 个值完全相同 |
-| 编号一致性 | 图表编号是否连续、引用是否存在 | 一致；图 1—图 10、表 1—表 44 连续 |
+| 编号一致性 | 图表编号是否连续、引用是否存在 | 一致；图 1—图 10、表 1—表 43 连续 |
 
 ## 五、实验数据分析与讨论
 
@@ -1096,7 +1102,7 @@ PIM-1 到 PIM-4 是一条"规则 → 状态 → 结构 → 行为"的递进链�
 | 表29 | 状态图与类图、契约的一致性核对 | 4.7 |
 | 表30 | 名词提取与归类 | 4.8 |
 | 表31 | 类间关系 | 4.8 |
-| 表32 | 类词典 | 4.8 |
+| 表32 | 类词典（含系统各类整体说明：序号/类别名/类名称/解释） | 4.8 |
 | 表33 | 用例—类映射 | 4.8 |
 | 表34 | 用例—操作映射 | 4.9 |
 | 表35 | 在线预约序列图消息 | 4.9 |
