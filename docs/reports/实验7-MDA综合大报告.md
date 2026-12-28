@@ -888,6 +888,8 @@ PIM-4 把用例叙述中的"谁先做什么、谁后做什么"展开成对象之
 
 图面步骤 9 的"二次校验"在代码内部按"参数非空 → 日期在 7 天内且不早于今天 → 学生档案存在且信用分 ≥ 80 → 座位存在且未维修 → 时段不冲突"的顺序执行，任一不满足即抛出表23 对应的异常码；步骤 12—17 的 DAO 调用依次为 `nextResNo`、`reservationDao.save`、`seatDao.update`，与 `ReservationServiceImpl.reserve` 源码一致。
 
+关于步骤 16 的座位状态口径（回应 PR #22 评审意见第 2 条）：`reserve` 先保存预约记录，再判断座位当前状态——仅当座位为 `AVAILABLE` 时才置为 `RESERVED` 并落盘；若座位因其他不重叠时段的有效预约已是 `RESERVED`，则保持 `RESERVED` 不变（`ReservationServiceImpl.reserve` 第 133—138 行）。契约 v1.3 的"按剩余有效预约重算座位状态"由 `refreshSeatSummary` 统一实现，用于取消、签到、签退与爽约扫描之后：存在 `CHECKED_IN` 记录置 `OCCUPIED`，否则存在 `BOOKED` 记录置 `RESERVED`，都没有才回 `AVAILABLE`；`CLOSED` 维修座位不参与重算（第 302—317 行）。
+
 #### 9.3 签到操作消息规格
 
 签到流程比预约短，但有两个额外判断：预约是否已过截止时间、座位是否已维修或被占用。下表按调用顺序记录对象之间的消息，作为 PIM-4 对该操作的说明；本报告不单独绘制签到序列图。
