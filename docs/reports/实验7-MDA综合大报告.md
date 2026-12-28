@@ -67,7 +67,7 @@ MDA 把建模工作分成三个层次。CIM（Computation Independent Model，�
 | PIM-1 | 每个用例的规则与异常是什么 | 12 条用例的细化表（表22）、异常码表（表23） | 实验2、契约 v1.3 |
 | PIM-2 | 哪些对象有生命周期、状态如何迁移 | 座位状态图（图7）、预约状态图（图8）、17 条转移 | 实验5 |
 | PIM-3 | 系统由哪些类构成、类间什么关系 | 类图（图9）、7 个业务类、4 个枚举、类词典（表32） | 实验3 |
-| PIM-4 | 每个操作由谁在什么顺序上完成 | 在线预约时序图（图10）；签到、签退、爽约只列交互消息表，未单独绘图 | 实验6、契约 v1.3 |
+| PIM-4 | 每个操作由谁在什么顺序上完成 | 在线预约时序图（图10）、签到序列图（图11）、签退序列图（图12）、爽约扫描序列图（图13），消息见表35—表38 | 实验6、契约 v1.3 |
 
 需要特别说明的是，本系统是课程小组项目，业务范围在实验1 就已锁定，因此 CIM 阶段不是从零访谈，而是把已经确定的需求重新用业务语言表述一遍，并检查其中是否混入了过早的技术决策。例如实验1 中"用 CSV 保存预约记录"属于 PSM 决策，在 CIM/PIM 中一律不出现；PIM 中只保留"预约记录需要持久化"这一平台无关的约束。
 
@@ -81,6 +81,9 @@ MDA 把建模工作分成三个层次。CIM（Computation Independent Model，�
 - `实验4_签退活动图.uml`：签退释放活动图，对应图5。
 - `实验5_状态图.uml`：座位与预约记录两张状态图，对应图7、图8。
 - `实验6_在线预约时序图.uml`：在线预约序列图，对应图10。
+- `实验6_签到时序图.uml`：签到序列图，对应图11。
+- `实验6_签退时序图.uml`：签退序列图，对应图12。
+- `实验6_爽约扫描时序图.uml`：爽约扫描序列图，对应图13。
 
 命名约定为"实验编号_模型名"，同一工程内按 CIM、PIM 层次建立子包；导出图与工程同名，评审时可按图号直接定位到工程文件。实验1 的选题与功能结构属于背景说明，不单独建工程，其内容作为 CIM-1 工程的背景注释保留。
 
@@ -216,7 +219,7 @@ CIM-2 的任务是把 CIM-1 中静态列出的业务用例展开成有时间顺�
 2. **无座/时段非法分支**：判断节点为"否"时进入节点 11，提示后回到节点 2，由学生修改条件重新查询。
 3. **信用分不足分支**：节点 4 不通过时直接提示"信用分低于 80，暂不可预约"并结束，不进入后续座位校验，避免无意义的查询开销。
 
-活动图只描述主流程与无座异常，签到、签退、爽约三条流程放在 PIM-2 的状态图与 PIM-4 的消息规格中展开，避免一张图承担过多细节。
+活动图只描述主流程与无座异常，签到、签退、爽约三条流程放在 PIM-2 的状态图与 PIM-4 的序列图中展开，避免一张图承担过多细节。
 
 #### 4.2 签退释放活动图
 
@@ -829,7 +832,7 @@ PIM-3 的方法是从用例叙述中提取名词与名词短语，把候选名�
 
 ### 9. PIM-4 定义操作及方法，生成序列图
 
-PIM-4 把用例叙述中的"谁先做什么、谁后做什么"展开成对象之间的消息序列。实验6 已完成在线预约序列图（图10），本报告以它作为 PIM-4 的代表性序列图；签到、签退、爽约扫描三个操作不再单独绘图，而以消息规格表记录对象交互顺序，保证每个会改变状态的操作都有可核对的触发条件与消息链。如后续评审认为需要配图，可按表36—表38 在 StarUML 中补画。
+PIM-4 把用例叙述中的"谁先做什么、谁后做什么"展开成对象之间的消息序列。实验6 为在线预约、签到、签退、爽约扫描四个操作分别绘制了时序图，本报告在 9.2—9.5 中引用为图10—图13，并用表35—表38 逐条列出消息，保证每个会改变状态的操作都有可核对的触发条件与消息链。
 
 #### 9.1 操作识别
 
@@ -884,34 +887,49 @@ PIM-4 把用例叙述中的"谁先做什么、谁后做什么"展开成对象之
 
 图中 `alt` 片段表示异常分支：第 13 条消息判定冲突时直接返回失败，不执行第 14—17 条；第 15 条落库失败时也不更新座位，保证"预约记录"与"座位状态"不会一个成功一个失败。严格来说，CSV 持久化没有数据库事务，PIM 阶段只表达"两步必须同时成功"的平台无关约束，PSM 阶段通过"先写预约、再改座位，失败则回滚内存对象"来近似实现。
 
-#### 9.3 签到操作消息规格
+#### 9.3 签到序列图
 
-签到流程比预约短，但有两个额外判断：预约是否已过截止时间、座位是否已维修或被占用。下表按调用顺序记录对象之间的消息，作为 PIM-4 对该操作的说明；本报告不单独绘制签到序列图。
+签到流程比预约短，但有两处校验：预约是否已过截止时间、座位是否已维修或被占用。签到序列图如图11所示，图中 6 个对象：值班管理员、`:签到界面`、`:ReservationService`、`:Seat`、`:Reservation`、`:Dao层`，共 19 条消息，其中第 5 条与第 10 条校验失败分别进入两个 alt 异常分支。19 条消息如表36所示。
 
-表36 签到操作消息规格
+![图11 签到序列图](../assets/实验6_签到时序图.jpg)
+
+图11 签到序列图
+
+表36 签到序列图消息
 
 | 序号 | 发送方 | 接收方 | 消息 | 说明 |
 |---|---|---|---|---|
 | 1 | 值班管理员 | :签到界面 | 输入预约号并点击签到 | 现场操作 |
 | 2 | :签到界面 | :ReservationService | `signIn(resNo)` | 服务入口 |
 | 3 | :ReservationService | :Dao层 | `findByNo(resNo)` | 查预约 |
-| 4 | :Dao层 | :ReservationService | `Reservation` | 返回记录 |
-| 5 | :ReservationService | 自身 | 校验存在、状态 BOOKED、未过截止时间 | 三类异常 |
-| 6 | :ReservationService | :Dao层 | `seatDao.findByNo(seatNo)` | 查座位 |
-| 7 | :ReservationService | 自身 | 校验座位非 CLOSED、非 OCCUPIED | 两类异常 |
-| 8 | :ReservationService | :Reservation | `checkIn()` | BOOKED → CHECKED_IN |
-| 9 | :ReservationService | :Dao层 | `reservationDao.update` | 保存预约 |
-| 10 | :ReservationService | :Seat | `updateStatus(OCCUPIED)` | 座位使用中 |
-| 11 | :ReservationService | :Dao层 | `seatDao.update` | 保存座位 |
-| 12 | :ReservationService | :Dao层 | `checkinRecordDao.save(newRecord(...))` | 写签到记录，penalty=0 |
-| 13 | :ReservationService | :签到界面 | 返回 `Reservation` | 成功 |
-| 14 | :签到界面 | 值班管理员 | 显示签到成功 | 提示入座 |
+| 4 | :Dao层 | :ReservationService | `Reservation` | 返回记录，其中含 seatNo |
+| 5 | :ReservationService | 自身 | 校验存在、状态 BOOKED、未过截止时间 | 第 1 个 alt 框内；不满足走第 6—7 条 |
+| 6 | :ReservationService | :签到界面 | 抛出 `BusinessException` | 异常分支：NOT_FOUND / STATE / DEADLINE |
+| 7 | :签到界面 | 值班管理员 | 弹窗提示签到失败 | 异常分支结束，不执行第 8—19 条 |
+| 8 | :ReservationService | :Dao层 | `seatDao.findByNo(seatNo)` | 用记录中的 seatNo 查座位 |
+| 9 | :Dao层 | :ReservationService | `Seat` | 返回座位对象 |
+| 10 | :ReservationService | 自身 | 校验座位非 CLOSED、非 OCCUPIED | 第 2 个 alt 框内；不满足走第 11—12 条 |
+| 11 | :ReservationService | :签到界面 | 抛出 `BusinessException` | 异常分支：SEAT_UNAVAILABLE / SEAT_IN_USE |
+| 12 | :签到界面 | 值班管理员 | 弹窗提示签到失败 | 异常分支结束，不执行第 13—19 条 |
+| 13 | :ReservationService | :Reservation | `checkIn()` | BOOKED → CHECKED_IN |
+| 14 | :ReservationService | :Dao层 | `reservationDao.update` | 保存预约 |
+| 15 | :ReservationService | :Seat | `updateStatus(OCCUPIED)` | 座位使用中 |
+| 16 | :ReservationService | :Dao层 | `seatDao.update` | 保存座位 |
+| 17 | :ReservationService | :Dao层 | `checkinRecordDao.save(newRecord(...))` | 写签到记录，penalty=0 |
+| 18 | :ReservationService | :签到界面 | 返回 `Reservation` | 成功 |
+| 19 | :签到界面 | 值班管理员 | 显示签到成功 | 提示入座 |
 
-#### 9.4 签退操作消息规格
+表中第 5—7 条与第 10—12 条各构成一个 `alt` 片段：守卫条件分别为「记录不存在 或 状态非 BOOKED 或 已过截止时间」与「座位 CLOSED 或 OCCUPIED」；校验失败时抛出 `BusinessException`，由签到界面弹窗提示签到失败，流程结束，不再执行后续消息。
 
-签退在状态迁移之外还要处理超时扣分与座位重算：只有实际结束时间晚于预约结束时间才扣 1 分，签退后座位按该座位剩余有效预约重新汇总。下表按调用顺序记录对象之间的消息；本报告不单独绘制签退序列图。
+#### 9.4 签退序列图
 
-表37 签退操作消息规格
+签退在状态迁移之外还要处理超时扣分与座位重算：只有实际结束时间晚于预约结束时间才扣 1 分，签退后座位按该座位剩余有效预约重新汇总。签退序列图如图12所示，图中 7 个对象：值班管理员、`:签退界面`、`:ReservationService`、`:Reservation`、`:Student`、`:Seat`、`:Dao层`，共 19 条消息，其中第 5 条与第 8 条校验失败分别进入两个 `alt` 异常分支，第 13—14 条位于超时扣分的 `opt` 片段内。19 条消息如表37所示。
+
+![图12 签退序列图](../assets/实验6_签退时序图.jpg)
+
+图12 签退序列图
+
+表37 签退序列图消息
 
 | 序号 | 发送方 | 接收方 | 消息 | 说明 |
 |---|---|---|---|---|
@@ -919,23 +937,33 @@ PIM-4 把用例叙述中的"谁先做什么、谁后做什么"展开成对象之
 | 2 | :签退界面 | :ReservationService | `signOut(resNo, actualEnd)` | 服务入口 |
 | 3 | :ReservationService | :Dao层 | `findByNo(resNo)` | 查预约 |
 | 4 | :Dao层 | :ReservationService | `Reservation` | 返回记录 |
-| 5 | :ReservationService | 自身 | 校验状态为 CHECKED_IN | 否则抛 `STATE` |
-| 6 | :ReservationService | 自身 | 校验签退时间不早于开始时间 | 否则抛 `PARAM` |
-| 7 | :ReservationService | :Reservation | `checkOut()` | CHECKED_IN → CHECKED_OUT |
-| 8 | :ReservationService | :Dao层 | `reservationDao.update` | 保存预约 |
-| 9 | :ReservationService | :Student | `setCreditScore(score - 1)` | 仅超时分支 |
-| 10 | :ReservationService | :Dao层 | `studentDao.update` + `creditScoreLogDao.save` | 扣 1 分并写流水 |
-| 11 | :ReservationService | :Dao层 | `checkinRecordDao.findByResNo` | 找签到记录 |
-| 12 | :ReservationService | :Dao层 | `checkinRecordDao.save` 或 `update` | 写实际结束与 penalty |
-| 13 | :ReservationService | :Seat | 按剩余有效预约重算 | OCCUPIED→RESERVED/AVAILABLE |
-| 14 | :ReservationService | :签退界面 | 返回 `CheckinRecord` | 成功 |
-| 15 | :签退界面 | 值班管理员 | 显示签退成功与扣分情况 | 便于现场告知学生 |
+| 5 | :ReservationService | 自身 | 校验状态为 CHECKED_IN | 第 1 个 alt 框内；不满足走第 6—7 条 |
+| 6 | :ReservationService | :签退界面 | 抛出 `BusinessException` | 异常分支：NOT_FOUND / STATE |
+| 7 | :签退界面 | 值班管理员 | 弹窗提示签退失败 | 异常分支结束，不执行第 8—19 条 |
+| 8 | :ReservationService | 自身 | 校验签退时间不早于开始时间 | 第 2 个 alt 框内；不满足走第 9—10 条 |
+| 9 | :ReservationService | :签退界面 | 抛出 `BusinessException` | 异常分支：PARAM |
+| 10 | :签退界面 | 值班管理员 | 弹窗提示签退失败 | 异常分支结束，不执行第 11—19 条 |
+| 11 | :ReservationService | :Reservation | `checkOut()` | CHECKED_IN → CHECKED_OUT |
+| 12 | :ReservationService | :Dao层 | `reservationDao.update` | 保存预约 |
+| 13 | :ReservationService | :Student | `setCreditScore(score - 1)` | opt 框内，仅超时分支 |
+| 14 | :ReservationService | :Dao层 | `studentDao.update` + `creditScoreLogDao.save` | 扣 1 分并写流水 |
+| 15 | :ReservationService | :Dao层 | `checkinRecordDao.findByResNo` | 找签到记录 |
+| 16 | :ReservationService | :Dao层 | `checkinRecordDao.save` 或 `update` | 写实际结束与 penalty |
+| 17 | :ReservationService | :Seat | 按剩余有效预约重算 | OCCUPIED→RESERVED/AVAILABLE |
+| 18 | :ReservationService | :签退界面 | 返回 `CheckinRecord` | 成功 |
+| 19 | :签退界面 | 值班管理员 | 显示签退成功与扣分情况 | 便于现场告知学生 |
 
-#### 9.5 爽约扫描操作消息规格
+表中第 5—7 条与第 8—10 条各构成一个 `alt` 片段：守卫条件分别为「预约不存在 或 状态非 CHECKED_IN」与「签退时间早于预约开始时间」；第 13—14 条位于 `opt` 片段内，守卫条件为「实际签退时间晚于预约结束时间」，未超时则跳过扣分。校验失败时抛出 `BusinessException`，由签退界面弹窗提示签退失败，流程结束，不再执行后续消息。
 
-爽约扫描没有直接的人类参与者，由系统启动时或管理员手动触发。它遍历全部 BOOKED 记录，逐条判断是否已过签到截止时间，符合条件则迁移为 NO_SHOW、扣 5 分、重算座位。下表按调用顺序记录对象之间的消息；本报告不单独绘制爽约扫描序列图。
+#### 9.5 爽约扫描序列图
 
-表38 爽约扫描操作消息规格
+爽约扫描没有直接的人类参与者，由系统启动时或管理员手动触发。它遍历全部 BOOKED 记录，逐条判断是否已过签到截止时间，符合条件则迁移为 NO_SHOW、扣 5 分、重算座位。爽约扫描序列图如图13所示，图中 7 个对象：系统管理员、`:管理界面`、`:ReservationService`、`:Reservation`、`:Student`、`:Seat`、`:Dao层`，共 12 条消息，第 5—11 条位于 `loop` 片段内，其中第 7—11 条又位于内层 `opt` 片段。12 条消息如表38所示。
+
+![图13 爽约扫描序列图](../assets/实验6_爽约扫描时序图.jpg)
+
+图13 爽约扫描序列图
+
+表38 爽约扫描序列图消息
 
 | 序号 | 发送方 | 接收方 | 消息 | 说明 |
 |---|---|---|---|---|
@@ -951,6 +979,8 @@ PIM-4 把用例叙述中的"谁先做什么、谁后做什么"展开成对象之
 | 10 | :ReservationService | :Dao层 | `studentDao.update` + `creditScoreLogDao.save` | 写流水，原因 NO_SHOW |
 | 11 | :ReservationService | :Seat | 按剩余有效预约重算 | 可能回 AVAILABLE 或保持 RESERVED |
 | 12 | :ReservationService | :管理界面 | 返回处理条数 | 便于管理员确认 |
+
+表中第 5—11 条位于 `loop` 片段内，守卫条件为「遍历全部预约记录」；其中第 7—11 条又位于内层 `opt` 片段，守卫条件为「记录为 BOOKED 且当前时间晚于签到截止时间」，未满足条件的记录直接跳过。
 
 #### 9.6 序列图/消息规格与契约、状态图的一致性
 
@@ -1006,7 +1036,7 @@ CSV 持久化是 PSM 决策，不是 PIM 的一部分。PIM 只要求"预约记�
 |---|---|---|
 | 参与者一致性 | CIM-1 的 3 个参与者是否覆盖 CIM-3 的全部主用例参与者 | 一致；CIM-3 增加父级"用户"仅用于登录泛化 |
 | 用例一致性 | CIM-1 的 8 个业务用例是否都能在 CIM-3 找到对应 | 一致；CIM-3 的 8 个主用例编号与 CIM-1 完全相同 |
-| 流程一致性 | CIM-2 活动图的节点是否都能在 PIM-4 序列图或消息规格中找到消息 | 一致；预约 14 节点对应 19 条消息，签退 13 节点对应 15 条消息 |
+| 流程一致性 | CIM-2 活动图的节点是否都能在 PIM-4 序列图中找到消息 | 一致；预约 14 节点对应 19 条消息，签退 14 节点对应 19 条消息 |
 | 状态一致性 | PIM-2 的 17 条转移是否都有触发操作 | 一致；每条转移对应 `reserve/cancel/signIn/signOut/handleNoShow/updateSeatStatus/closeSeatForRepair` 之一 |
 | 类一致性 | PIM-3 的 7 个类是否覆盖 PIM-1 的全部业务名词 | 一致；无孤立类，无未建模的核心名词 |
 | 操作一致性 | PIM-4 的消息是否只调用 PIM-3 类的方法 | 一致；服务操作均来自契约，实体方法均来自类图 |
@@ -1076,6 +1106,9 @@ PIM-1 到 PIM-4 是一条"规则 → 状态 → 结构 → 行为"的递进链�
 | 图8 | 预约记录状态图 | 4.7 |
 | 图9 | 系统类图 | 4.8 |
 | 图10 | 在线预约序列图 | 4.9 |
+| 图11 | 签到序列图 | 4.9 |
+| 图12 | 签退序列图 | 4.9 |
+| 图13 | 爽约扫描序列图 | 4.9 |
 | 表1 | MDA 七个步骤与本项目产物的对应关系 | 4.1 |
 | 表2 | 系统目标 | 4.2 |
 | 表3 | 系统功能简述 | 4.2 |
@@ -1100,9 +1133,9 @@ PIM-1 到 PIM-4 是一条"规则 → 状态 → 结构 → 行为"的递进链�
 | 表33 | 用例—类映射 | 4.8 |
 | 表34 | 用例—操作映射 | 4.9 |
 | 表35 | 在线预约序列图消息 | 4.9 |
-| 表36 | 签到操作消息规格 | 4.9 |
-| 表37 | 签退操作消息规格 | 4.9 |
-| 表38 | 爽约扫描操作消息规格 | 4.9 |
+| 表36 | 签到序列图消息 | 4.9 |
+| 表37 | 签退序列图消息 | 4.9 |
+| 表38 | 爽约扫描序列图消息 | 4.9 |
 | 表39 | 序列图与契约、状态图的一致性 | 4.9 |
 | 表40 | PIM 到 PSM 的包结构映射 | 4.10 |
 | 表41 | PIM 到持久化的映射 | 4.10 |
